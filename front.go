@@ -10,17 +10,32 @@ import (
 	"fyne.io/fyne/v2"
 )
 
-func LoadCreatePurchasePage() *fyne.Container {
-	title := widget.NewLabel("Crea tu compra")
-	entry := widget.NewEntry()
+func OnLoadCreatePurchasePage(p_window *fyne.Window) *fyne.Container {
+	window := *p_window
+	returnButton := widget.NewButton("Volver", func() {
+		page := LoadFrontPage(p_window)
+		window.SetContent(page)
+	})
+	title := widget.NewLabel("Crea tu compra:")
 
+
+	
+	//fieldsNumber := 4
 	form := &widget.Form{
 		Items: []*widget.FormItem{
-			{ Text: "Nombre: ", Widget: entry },
+			{ Text: "Name: ", Widget: widget.NewEntry()},
+			{ Text: "Price: ", Widget: widget.NewEntry() },
+			{ Text: "Category: ", Widget: widget.NewEntry()},
+			{ Text: "Store: ", Widget: widget.NewEntry()},
+		},
+		OnSubmit: func() {
+			//CreateProduct()
 		},
 	}
+	//form.OnSubmit()
 
-	header := container.NewVBox(title)
+
+	header := container.NewVBox(returnButton, title)
 	body := container.NewVBox(form)
 	page := container.NewVBox(header, body)
 	
@@ -32,7 +47,7 @@ func LoadFrontPage(p_window *fyne.Window) *fyne.Container {
 	greeting := widget.NewLabel("Bienvenido al organizador de compras")
 	createPurchaseButton := widget.NewButton("Crear compra", func() {
 		fmt.Println("Entering create purchase page")
-		page := LoadCreatePurchasePage()
+		page := OnLoadCreatePurchasePage(p_window)
 		window.SetContent(page)
 		
 	})
