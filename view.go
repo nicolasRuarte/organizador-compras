@@ -10,7 +10,7 @@ import (
 	"fyne.io/fyne/v2"
 )
 
-func OnLoadCreatePurchasePage(p_window *fyne.Window) *fyne.Container {
+func LoadCreatePurchasePage(p_window *fyne.Window) *fyne.Container {
 	window := *p_window
 	returnButton := widget.NewButton("Volver", func() {
 		page := LoadFrontPage(p_window)
@@ -105,7 +105,7 @@ func LoadFrontPage(p_window *fyne.Window) *fyne.Container {
 	greeting := widget.NewLabel("Bienvenido al organizador de compras")
 	createPurchaseButton := widget.NewButton("Crear compra", func() {
 		fmt.Println("Entering create purchase page")
-		page := OnLoadCreatePurchasePage(p_window)
+		page := LoadCreatePurchasePage(p_window)
 		window.SetContent(page)
 		
 	})
