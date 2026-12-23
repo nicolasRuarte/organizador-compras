@@ -109,27 +109,31 @@ func LoadAddStorePage(p_window *fyne.Window) *fyne.Container{
 
 func LoadFrontPage(p_window *fyne.Window) *fyne.Container {
 	window := *p_window
-	greeting := widget.NewLabel("Bienvenido al organizador de compras")
-	createPurchaseButton := widget.NewButton("Crear compra", func() {
+	productsButton := widget.NewButton("Products", func() {
+		page := LoadAddProductPage(p_window)
+		window.SetContent(page)
+	})
+	storesButton := widget.NewButton("Stores", func() {
+		page := LoadAddStorePage(p_window)
+		window.SetContent(page)
+	})
+	purchasesButton := widget.NewButton("Purchases", func() {
 		fmt.Println("Entering create purchase page")
 		page := LoadCreatePurchasePage(p_window)
 		window.SetContent(page)
 		
 	})
-	addProductButton := widget.NewButton("Añadir producto", func() {
-		page := LoadAddProductPage(p_window)
-		window.SetContent(page)
-	})
-	addStoreButton := widget.NewButton("Añadir negocio", func() {
-		page := LoadAddStorePage(p_window)
-		window.SetContent(page)
-	})
 
-	header := container.New(layout.NewVBoxLayout(), greeting)
-	body := container.New(layout.NewVBoxLayout(), createPurchaseButton, addProductButton, addStoreButton)
-	content := container.New(layout.NewVBoxLayout(), header, body)
+	stack := container.NewStack(productsButton)
+	stack2 := container.NewStack(storesButton)
+	stack3 := container.NewStack(purchasesButton)
+	body := container.New(layout.NewHBoxLayout(), stack, layout.NewSpacer(), stack2, layout.NewSpacer(), stack3)
+	//body = container.New(layout.NewHBoxLayout(),productsButton, layout.NewSpacer(), storesButton, layout.NewSpacer(), purchasesButton)
+	content := container.New(layout.NewVBoxLayout(), layout.NewSpacer(), body, layout.NewSpacer())
+	
+	paddedContent := container.New(layout.NewCustomPaddedLayout(0, 0, 20, 20), content)
 
-	return content
+	return paddedContent
 }
 
 func InitalizeGUI() {
