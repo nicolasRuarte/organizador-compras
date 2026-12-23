@@ -77,7 +77,7 @@ func LoadAddStorePage(p_window *fyne.Window) *fyne.Container{
 		page := LoadFrontPage(p_window)
 		window.SetContent(page)
 	})
-	title := widget.NewLabel("Añade un producto")
+	title := widget.NewLabel("Añade una tienda")
 	//accordion := widget.NewAccordion()
 
 	
