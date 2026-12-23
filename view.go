@@ -125,7 +125,7 @@ func LoadFrontPage(p_window *fyne.Window) *fyne.Container {
 	return content
 }
 
-func main () {
+func InitalizeGUI() {
 	app := app.New()
 	window := app.NewWindow("Hello world!")
 
