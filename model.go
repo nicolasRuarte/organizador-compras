@@ -2,6 +2,8 @@ package main
 
 import (
 	"database/sql"
+	"fmt"
+
 	_ "modernc.org/sqlite"
 )
 
@@ -25,7 +27,7 @@ func InitializeDB() error {
 
 	_, err = db.Exec(`
 	CREATE TABLE IF NOT EXISTS Products (
-		id INTEGER 
+		id INTEGER PRIMARY KEY AUTOINCREMENT,
 		name TEXT NOT NULL,
 		category TEXT,
 		price REAL NOT NULL
@@ -38,8 +40,23 @@ func InitializeDB() error {
 	return err
 }
 
+type ValidProduct struct {
+	Name string
+	Price float64
+	Category string
+}
 
-func CreateProduct() {}
+
+func CreateProduct(newProduct ValidProduct) error {
+	_, err := db.Exec(`
+	INSERT INTO Products (name, category, price) VALUES (?, ?, ?)`, newProduct.Name, newProduct.Price, newProduct.Category)
+	if err != nil {
+		return err
+	}
+	
+	fmt.Println("Producto creado con éxito")
+	return nil
+}
 
 func ReadProduct() {}
 

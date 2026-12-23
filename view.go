@@ -2,12 +2,13 @@ package main
 
 import (
 	"fmt"
+	"log"
 
-	"fyne.io/fyne/v2/container"
-	"fyne.io/fyne/v2/app"
-	"fyne.io/fyne/v2/widget"
-	"fyne.io/fyne/v2/layout"
 	"fyne.io/fyne/v2"
+	"fyne.io/fyne/v2/app"
+	"fyne.io/fyne/v2/container"
+	"fyne.io/fyne/v2/layout"
+	"fyne.io/fyne/v2/widget"
 )
 
 func LoadCreatePurchasePage(p_window *fyne.Window) *fyne.Container {
@@ -50,16 +51,22 @@ func LoadAddProductPage(p_window *fyne.Window) *fyne.Container {
 	title := widget.NewLabel("Añade un producto")
 
 	
-	//fieldsNumber := 4
+	nameEntry := widget.NewEntry()
+	priceEntry := widget.NewEntry()
+	categoryEntry := widget.NewEntry()
 	form := &widget.Form{
 		Items: []*widget.FormItem{
-			{ Text: "Name: ", Widget: widget.NewEntry()},
-			{ Text: "Price: ", Widget: widget.NewEntry() },
-			{ Text: "Category: ", Widget: widget.NewEntry()},
-			{ Text: "Store: ", Widget: widget.NewEntry()},
+			{ Text: "Name: ", Widget: nameEntry },
+			{ Text: "Price: ", Widget: priceEntry },
+			{ Text: "Category: ", Widget: categoryEntry },
 		},
 		OnSubmit: func() {
-			//CreateProduct()
+			input := ProductInput{ nameEntry.Text, priceEntry.Text, categoryEntry.Text }
+			err := CreateProductController(input)
+			if err != nil {
+				log.Fatal(err)
+				return
+			}
 		},
 	}
 
