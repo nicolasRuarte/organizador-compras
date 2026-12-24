@@ -32,6 +32,21 @@ func InitializeDB() error {
 		category TEXT,
 		price REAL NOT NULL
 	);
+	
+	CREATE TABLE IF NOT EXISTS Stores (
+		id INTEGER PRIMARY KEY AUTOINCREMENT,
+		name TEXT NOT NULL,
+		address TEXT NOT NULL
+	);
+	
+	CREATE TABLE IF NOT EXISTS Products_Stores(
+		storeId INTEGER NOT NULL,
+		productId INTEGER NOT NULL
+		FOREIGN KEY(productId) REFERENCES Products(id)
+		FOREIGN KEY(storeId) REFERENCES Stores(id)
+	);
+
+	CREATE TABLE IF NOT EXISTS Purchase ();
 	`)
 	if err != nil {
 		return err
